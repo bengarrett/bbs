@@ -12,7 +12,7 @@ While in the 1990s, [ANSI control codes](https://en.wikipedia.org/wiki/ANSI_esca
 
 Please note that many microcomputer, PC and MS-DOS based boards used ANSI control codes for colorizations that this library does not convert.
 
-#### Terminal utility
+### Terminal utility
 
 #### [Download the latest release](https://github.com/bengarrett/bbs/releases/latest)
 
@@ -36,9 +36,9 @@ Please note that many microcomputer, PC and MS-DOS based boards used ANSI contro
 ./bbs -unlock display.pcb
 ```
 
-#### Go quick usage
+### Go quick usage
 
-[Go package documentation](https://pkg.go.dev/github.com/bengarrett/bbs).
+[Go package documentation](https://pkg.go.dev/github.com/bengarrett/bbs)
 
 ```go
 // open the text file
