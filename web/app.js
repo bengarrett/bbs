@@ -33,6 +33,8 @@
   const downloadBtn = document.getElementById('downloadBtn');
   const copyBtn = document.getElementById('copyBtn');
   const sampleLink = document.getElementById('sampleLink');
+  const wildcatSampleLink = document.getElementById('wildcatSampleLink');
+  const telegardSampleLink = document.getElementById('telegardSampleLink');
 
   function formatBytes(bytes) {
     if (bytes < 1024) return bytes + ' B';
@@ -76,7 +78,11 @@
       wasmReady = true;
       applyDynamicCSS('pcboard');
       wasmStatus.textContent = 'Ready v' + globalThis.bbs.version();
-      if (currentFileBytes) triggerConvert();
+      if (currentFileBytes) {
+        triggerConvert();
+      } else {
+        loadPCBoardSample();
+      }
     } catch (err) {
       console.error('WASM load error:', err);
       wasmStatus.textContent = 'WASM Failed';
@@ -131,29 +137,146 @@
     }
   });
 
+  function loadPCBoardSample() {
+    clearStatus();
+    // Built-in CP437 PCBoard sample (80x25: rainbow defacto2 banner + box + footer)
+    const lines = [
+      '@CLS@',
+      '@X08      \xFA @X0C     \xB1\xDB\xDB\xDF@X06 \xDF      @X0E \xB1\xDB\xDB\xDF \xDF    @X09          \xDF \xDF\xB1\xDB\xDB    @X05         \xDF \xDF\xDB\xDB\xDB@X08 \xFA@X07',
+      '@X08      : @X0C\xB1\xDB\xDB\xDF \xB2\xDB\xDB @X06\xB1\xDB\xDB\xDF\xDF\xDB\xDB\xB2@X0E \xB2\xDB\xDB\xDF\xDF@X0A\xB1\xDB\xDB\xDF\xDF\xDB\xDB\xDB@X0B \xB1\xDB\xDB\xDF\xDF\xDB\xDB\xB2@X09 \xB2\xDB\xDB\xDF@X0D \xB1\xDB\xDB\xDF\xDF\xDB\xDB\xDB@X05 \xB1\xDB\xDB\xDF\xDF\xDF\xDF\xDF@X08 :@X07',
+      '@X08 \xFA \xFA\xFA\xC4\xC5\xC4@X0C\xB2\xDB\xDB\xC4\xC4\xDB\xDB\xDB\xC4@X06\xB2\xDB\xDB\xC4\xDC\xDB\xDB\xDB@X0E\xC4\xDB\xDB\xDB\xC4\xC4@X0A\xB2\xDB\xDB\xC4\xC4\xDB\xDB\xDB@X0B\xC4\xB2\xDB\xDB\xC4\xC4\xC4\xC4\xC4@X09\xC4\xDB\xDB\xDB\xC4@X0D\xC4\xB2\xDB\xDB\xC4\xC4\xDB\xDB\xDB@X05\xC4\xB2\xDB\xDB\xC4\xC4\xDB\xDB\xDB@X08\xC4\xC5\xC4\xFA\xFA \xFA@X07',
+      '@X08      \xB3 @X0C\xDB\xDB\xDB\xDC\xDC\xDB\xDB\xB2 @X06\xDB\xDB\xDB\xDC\xDC\xDC\xDC\xDC@X0E\xDC\xDB\xDB\xB2  @X0A\xDB\xDB\xDB\xDC \xDB\xDB\xDB@X0B\xDC\xDB\xDB\xDB\xDC\xDC\xDB\xDB\xDB@X09 \xDB\xDB\xDB\xDC@X0D\xDC\xDB\xDB\xDB\xDC \xDB\xDB\xDB@X05\xDC\xDB\xDB\xDB\xDC\xDC\xDB\xDB\xDB@X08 \xB3@X07',
+      '@X08\xFA \xFA\xFA\xC4\xC4\xC5\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xFA\xFA            @X0F    defacto2.net   @X08            \xFA\xFA\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xC5\xC4\xC4\xFA\xFA \xFA@X07',
+      '@X08      \xB3                                                                 :@X07',
+      '',
+      ' '.repeat(21) + '@X1F\xC9' + '\xCD'.repeat(35) + '\xBB@X07',
+      ' '.repeat(21) +
+        '@X1F\xBA  @X1EWELCOME TO THE BBS TEST SYSTEM!  @X1F\xBA@X07',
+      ' '.repeat(21) +
+        '@X1F\xBA  @X1BPCBoard @X color codes -> UTF-8  @X1F\xBA@X07',
+      ' '.repeat(21) + '@X1F\xC8' + '\xCD'.repeat(35) + '\xBC@X07',
+      ' '.repeat(24) + '@X0AOnline 24/7 @X07| @X0CSysop: Ben @X07| @X0E28.8k',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      ' '.repeat(5) +
+        '@X08Prompted @PCB placeholder, original Defacto2 logo handdrawn by Antibody.',
+      ' '.repeat(2) +
+        '@X08Use the Configure to play around with this. Or better, use some real BBS art!@X07',
+    ];
+    loadSampleLines(lines, 'sample.pcb');
+  }
+
+  function loadWildcatSample() {
+    clearStatus();
+    // Built-in CP437 WildCat! sample (80x25: rainbow defacto2 banner + box + footer)
+    const lines = [
+      '@CLS@',
+      '@08@      \xFA @0C@     \xB1\xDB\xDB\xDF@06@ \xDF      @0E@ \xB1\xDB\xDB\xDF \xDF    @09@          \xDF \xDF\xB1\xDB\xDB    @05@         \xDF \xDF\xDB\xDB\xDB@08@ \xFA@07@',
+      '@08@      : @0C@\xB1\xDB\xDB\xDF \xB2\xDB\xDB @06@\xB1\xDB\xDB\xDF\xDF\xDB\xDB\xB2@0E@ \xB2\xDB\xDB\xDF\xDF@0A@\xB1\xDB\xDB\xDF\xDF\xDB\xDB\xDB@0B@ \xB1\xDB\xDB\xDF\xDF\xDB\xDB\xB2@09@ \xB2\xDB\xDB\xDF@0D@ \xB1\xDB\xDB\xDF\xDF\xDB\xDB\xDB@05@ \xB1\xDB\xDB\xDF\xDF\xDF\xDF\xDF@08@ :@07@',
+      '@08@ \xFA \xFA\xFA\xC4\xC5\xC4@0C@\xB2\xDB\xDB\xC4\xC4\xDB\xDB\xDB\xC4@06@\xB2\xDB\xDB\xC4\xDC\xDB\xDB\xDB@0E@\xC4\xDB\xDB\xDB\xC4\xC4@0A@\xB2\xDB\xDB\xC4\xC4\xDB\xDB\xDB@0B@\xC4\xB2\xDB\xDB\xC4\xC4\xC4\xC4\xC4@09@\xC4\xDB\xDB\xDB\xC4@0D@\xC4\xB2\xDB\xDB\xC4\xC4\xDB\xDB\xDB@05@\xC4\xB2\xDB\xDB\xC4\xC4\xDB\xDB\xDB@08@\xC4\xC5\xC4\xFA\xFA \xFA@07@',
+      '@08@      \xB3 @0C@\xDB\xDB\xDB\xDC\xDC\xDB\xDB\xB2 @06@\xDB\xDB\xDB\xDC\xDC\xDC\xDC\xDC@0E@\xDC\xDB\xDB\xB2  @0A@\xDB\xDB\xDB\xDC \xDB\xDB\xDB@0B@\xDC\xDB\xDB\xDB\xDC\xDC\xDB\xDB\xDB@09@ \xDB\xDB\xDB\xDC@0D@\xDC\xDB\xDB\xDB\xDC \xDB\xDB\xDB@05@\xDC\xDB\xDB\xDB\xDC\xDC\xDB\xDB\xDB@08@ \xB3@07@',
+      '@08@\xFA \xFA\xFA\xC4\xC4\xC5\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xFA\xFA            @0F@    defacto2.net   @08@            \xFA\xFA\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xC5\xC4\xC4\xFA\xFA \xFA@07@',
+      '@08@      \xB3                                                                 :@07@',
+      '',
+      ' '.repeat(21) + '@1F@\xC9' + '\xCD'.repeat(35) + '\xBB@07@',
+      ' '.repeat(21) +
+        '@1F@\xBA  @1E@WELCOME TO THE BBS TEST SYSTEM!  @1F@\xBA@07@',
+      ' '.repeat(21) +
+        '@1F@\xBA   @1B@WildCat! @xx@ colors -> UTF-8   @1F@\xBA@07@',
+      ' '.repeat(21) + '@1F@\xC8' + '\xCD'.repeat(35) + '\xBC@07@',
+      ' '.repeat(24) + '@0A@Online 24/7 @07@| @0C@Sysop: Ben @07@| @0E@28.8k',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      ' '.repeat(2) +
+        '@08@Prompted WildCat! placeholder, original Defacto2 logo handdrawn by Antibody.',
+      ' '.repeat(2) +
+        '@08@Use the Configure to play around with this. Or better, use some real BBS art!@07@',
+    ];
+    loadSampleLines(lines, 'sample.bbs');
+  }
+
+  function loadTelegardSample() {
+    clearStatus();
+    // Built-in CP437 Telegard sample (80x25: rainbow defacto2 banner + box + footer)
+    const lines = [
+      '',
+      '`08      \xFA `0C     \xB1\xDB\xDB\xDF`06 \xDF      `0E \xB1\xDB\xDB\xDF \xDF    `09          \xDF \xDF\xB1\xDB\xDB    `05         \xDF \xDF\xDB\xDB\xDB`08 \xFA`07',
+      '`08      : `0C\xB1\xDB\xDB\xDF \xB2\xDB\xDB `06\xB1\xDB\xDB\xDF\xDF\xDB\xDB\xB2`0E \xB2\xDB\xDB\xDF\xDF`0A\xB1\xDB\xDB\xDF\xDF\xDB\xDB\xDB`0B \xB1\xDB\xDB\xDF\xDF\xDB\xDB\xB2`09 \xB2\xDB\xDB\xDF`0D \xB1\xDB\xDB\xDF\xDF\xDB\xDB\xDB`05 \xB1\xDB\xDB\xDF\xDF\xDF\xDF\xDF`08 :`07',
+      '`08 \xFA \xFA\xFA\xC4\xC5\xC4`0C\xB2\xDB\xDB\xC4\xC4\xDB\xDB\xDB\xC4`06\xB2\xDB\xDB\xC4\xDC\xDB\xDB\xDB`0E\xC4\xDB\xDB\xDB\xC4\xC4`0A\xB2\xDB\xDB\xC4\xC4\xDB\xDB\xDB`0B\xC4\xB2\xDB\xDB\xC4\xC4\xC4\xC4\xC4`09\xC4\xDB\xDB\xDB\xC4`0D\xC4\xB2\xDB\xDB\xC4\xC4\xDB\xDB\xDB`05\xC4\xB2\xDB\xDB\xC4\xC4\xDB\xDB\xDB`08\xC4\xC5\xC4\xFA\xFA \xFA`07',
+      '`08      \xB3 `0C\xDB\xDB\xDB\xDC\xDC\xDB\xDB\xB2 `06\xDB\xDB\xDB\xDC\xDC\xDC\xDC\xDC`0E\xDC\xDB\xDB\xB2  `0A\xDB\xDB\xDB\xDC \xDB\xDB\xDB`0B\xDC\xDB\xDB\xDB\xDC\xDC\xDB\xDB\xDB`09 \xDB\xDB\xDB\xDC`0D\xDC\xDB\xDB\xDB\xDC \xDB\xDB\xDB`05\xDC\xDB\xDB\xDB\xDC\xDC\xDB\xDB\xDB`08 \xB3`07',
+      '`08\xFA \xFA\xFA\xC4\xC4\xC5\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xFA\xFA            `0F    defacto2.net   `08            \xFA\xFA\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xC4\xC5\xC4\xC4\xFA\xFA \xFA`07',
+      '`08      \xB3                                                                 :`07',
+      '',
+      ' '.repeat(21) + '`1F\xC9' + '\xCD'.repeat(35) + '\xBB`07',
+      ' '.repeat(21) +
+        '`1F\xBA  `1EWELCOME TO THE BBS TEST SYSTEM!  `1F\xBA`07',
+      ' '.repeat(21) +
+        '`1F\xBA   `1BTelegard `xx colors -> UTF-8    `1F\xBA`07',
+      ' '.repeat(21) + '`1F\xC8' + '\xCD'.repeat(35) + '\xBC`07',
+      ' '.repeat(24) + '`0AOnline 24/7 `07| `0CSysop: Ben `07| `0E28.8k',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      ' '.repeat(2) +
+        '`08Prompted Telegard placeholder, original Defacto2 logo handdrawn by Antibody.',
+      ' '.repeat(2) +
+        '`08Use the Configure to play around with this. Or better, use some real BBS art!`07',
+    ];
+    loadSampleLines(lines, 'sample.tg');
+  }
+
+  function loadSampleLines(lines, fileName) {
+    const text = lines.join('\r\n');
+    const bytes = new Uint8Array(text.length);
+    for (let i = 0; i < text.length; i++) {
+      bytes[i] = text.charCodeAt(i) & 0xff;
+    }
+    currentFileName = fileName.replace(/\.[^/.]+$/, '') || 'sample';
+    currentFileBytes = bytes;
+    selectedFileInfo.textContent = `Selected: ${fileName} (${formatBytes(bytes.length)})`;
+    selectedFileInfo.classList.remove('hidden');
+    if (wasmReady) triggerConvert();
+  }
+
   if (sampleLink) {
     sampleLink.addEventListener('click', (e) => {
       e.preventDefault();
-      clearStatus();
-      // Built-in CP437 PCBoard sample (0xC9/0xCD/0xBB box + @X colors)
-      const lines = [
-        '@CLS@@X1F',
-        '\xC9' + '\xCD'.repeat(35) + '\xBB',
-        '\xBA  @X1EWELCOME TO THE BBS TEST SYSTEM!  @X1F\xBA',
-        '\xBA  @X1BPCBoard @X color codes -> UTF-8  @X1F\xBA',
-        '\xC8' + '\xCD'.repeat(35) + '\xBC@X07',
-        '@X0A  Online 24/7 @X07| @X0CSysop: Ben @X07| @X0E28.8k',
-      ];
-      const text = lines.join('\r\n');
-      const bytes = new Uint8Array(text.length);
-      for (let i = 0; i < text.length; i++) {
-        bytes[i] = text.charCodeAt(i) & 0xff;
-      }
-      currentFileName = 'sample';
-      currentFileBytes = bytes;
-      selectedFileInfo.textContent = `Selected: sample.pcb (${formatBytes(bytes.length)})`;
-      selectedFileInfo.classList.remove('hidden');
-      if (wasmReady) triggerConvert();
+      loadPCBoardSample();
+    });
+  }
+  if (wildcatSampleLink) {
+    wildcatSampleLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      loadWildcatSample();
+    });
+  }
+  if (telegardSampleLink) {
+    telegardSampleLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      loadTelegardSample();
     });
   }
 

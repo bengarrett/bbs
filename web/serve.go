@@ -7,14 +7,9 @@ import (
 	"net/http"
 )
 
-const port = "8070"
+const port = "8076"
 
 func main() {
-	fs := http.FileServer(http.Dir("web"))
-	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Cache-Control", "no-store")
-		fs.ServeHTTP(w, r)
-	})
 	log.Println("Serving web/ at http://localhost:" + port + " (Ctrl+C to stop) ...")
-	log.Fatal(http.ListenAndServe(":"+port, handler))
+	log.Fatal(http.ListenAndServe(":"+port, http.FileServer(http.Dir("web"))))
 }

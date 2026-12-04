@@ -96,6 +96,12 @@ h2 {
   margin-bottom: 16px;
 }
 
+hr {
+  border: 0;
+  border-top: 1px solid var(--card-border);
+  margin: 16px 0;
+}
+
 /* Dropzone */
 .dropzone {
   position: relative;
