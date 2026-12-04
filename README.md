@@ -18,27 +18,27 @@ Please note that many microcomputer, PC and MS-DOS based boards used ANSI contro
 
 ```bash
 # Convert to ANSI
-bbs display.pcb output.ans
+./bbs display.pcb output.ans
 
 # Convert to an HTML file with embedded VGA font & CSS
-bbs -f html -css display.pcb display.html
+./bbs -f html -css display.pcb display.html
 
 # Render as a PNG image
-bbs -f png display.pcb
+./bbs -f png display.pcb
 
 # Strip BBS color codes to plain text
-bbs -f strip display.pcb
+./bbs -f strip display.pcb
 
 # Detect the BBS color format
-bbs -check display.pcb
+./bbs -check display.pcb
 
 # Disable 80-column wrapping
-bbs -unlock display.pcb
+./bbs -unlock display.pcb
 ```
 
-#### Go package quick usage
+#### Go quick usage
 
-[Go Package documentation and examples.](https://pkg.go.dev/github.com/bengarrett/bbs)
+[Go package documentation](https://pkg.go.dev/github.com/bengarrett/bbs).
 
 ```go
 // open the text file
