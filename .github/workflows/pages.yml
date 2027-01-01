@@ -63,7 +63,7 @@ jobs:
           cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" web/
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: 'web/'
 
